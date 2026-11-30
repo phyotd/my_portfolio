@@ -1,22 +1,35 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export interface Project {
   title: string;
   category: string;
+  summary: string;
   description: string;
-  role: string;
   technologies: string[];
   screenshots: string[];
   slug: string;
 }
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({
+  project,
+  horizontal = false,
+}: {
+  project: Project;
+  horizontal?: boolean;
+}) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl">
+    <article
+      className={`group overflow-hidden rounded-2xl border border-border bg-background transition-all duration-300 hover:border-primary/60 hover:shadow-xl ${
+        horizontal ? "flex w-full flex-row" : "hover:-translate-y-1"
+      }`}
+    >
       {/* Actual application screenshots */}
-      <div className="p-3">
-        <div className="grid grid-cols-[1.6fr_1fr] gap-2 overflow-hidden rounded-xl bg-muted aspect-16/10">
+      <div className={`p-3 ${horizontal ? "flex w-2/5 shrink-0" : ""}`}>
+        <div
+          className={`grid aspect-16/10 grid-cols-[1.6fr_1fr] gap-2 overflow-hidden rounded-xl bg-muted ${
+            horizontal ? "h-full w-full" : ""
+          }`}
+        >
           <div className="relative overflow-hidden">
             <Image
               src={project.screenshots[0]}
@@ -44,8 +57,10 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
 
       {/* Project information */}
-      <div className="px-5 pb-5 pt-2">
-        <span className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-medium text-white">
+      <div
+        className={`px-5 pb-6 pt-2 ${horizontal ? "min-w-0 flex-1 py-6" : ""}`}
+      >
+        <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
           {project.category}
         </span>
 
@@ -53,40 +68,23 @@ export default function ProjectCard({ project }: { project: Project }) {
           {project.title}
         </h3>
 
-        <p className="mt-2 min-h-15 text-sm leading-relaxed text-slate-500">
+        <p className="mt-2 font-medium leading-6 text-foreground">
+          {project.summary}
+        </p>
+        <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
           {project.description}
         </p>
 
-        {/* Technologies */}
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="rounded-md border border-slate-500  px-2.5 py-1 text-xs text-slate-500"
+              className="rounded-md border border-border bg-background px-2.5 py-1 text-xs text-muted"
             >
               {tech}
             </span>
           ))}
         </div>
-
-        {/* Role */}
-        {/* <div className="mt-5 border-t border-border pt-4">
-          <p className="text-xs text-muted-foreground">
-            MY ROLE
-          </p>
-          <p className="mt-1 text-sm font-medium">
-            {project.role}
-          </p> */}
-        {/* </div> */}
-
-        {/* Details link */}
-        {/* <Link
-          href={`/projects/${project.slug}`}
-          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-3"
-        >
-          View Project Details
-          <span aria-hidden="true">→</span>
-        </Link> */}
       </div>
     </article>
   );
