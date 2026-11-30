@@ -1,8 +1,8 @@
-import { Smartphone, Rocket, LayoutDashboard, Award } from "lucide-react";
+import { Smartphone, Users, Award } from "lucide-react";
 
 const stats = [
-  { icon: Smartphone, value: "7+", label: "featured projects" },
-  { icon: LayoutDashboard, value: "2", label: "Dashboards" },
+  { icon: Smartphone, value: "7", label: "projects showcased" },
+  { icon: Users, value: "2", label: "junior developers mentored" },
   { icon: Award, value: "5+", label: "years Flutter & React Native" },
   { icon: Award, value: "9+", label: "years in software development" },
 ];

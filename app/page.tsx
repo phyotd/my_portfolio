@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Navbar } from "./components/navbar";
 import { Stats } from "./components/stats";
 import SelectedProjects from "./components/selected-projects";
-import Skills from "./components/skills";
 
 const skills = [
   "Flutter",
@@ -24,26 +23,26 @@ const skills = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-slate-900">
+    <main className="min-h-screen bg-background">
       <header className="sticky top-0 z-20  backdrop-blur">
         <Navbar />
       </header>
 
       <section id="home" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10">
-        <div className="flex flex-row text-foreground gap-3">
-          <div className="flex-3 p-4">
+        <div className="flex flex-col gap-3 text-foreground sm:flex-row sm:items-center">
+          <div className="min-w-0 flex-1 p-4 sm:flex-3">
             <p className="text-sm font-semibold text-slate-600 pb-1">
               Hi there! I’m
             </p>
-            <h1 className="text-foreground text-5xl font-bold pb-2 flex items-center gap-3 flex-wrap">
+            <h1 className="flex flex-wrap items-center gap-3 pb-2 text-4xl font-bold text-foreground sm:text-5xl">
               Phyo Thandar
               <span className="text-xs font-medium text-green-700 bg-green-100 border border-green-300 rounded-full px-3 py-1">
                 Open to Opportunities
               </span>
             </h1>
-            <h1 className="text-4xl font-bold  text-primary">
+            <p className="text-3xl font-bold text-primary sm:text-4xl">
               Mobile Developer (Flutter & React Native)
-            </h1>
+            </p>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
               9+ years in software development, 5+ years shipping cross-platform
               Android and iOS apps. I build real-time, API-driven apps for
@@ -67,13 +66,14 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="flex-1 p-4">
+          <div className="mx-auto w-full max-w-280px p-4 sm:mx-0 sm:max-w-none sm:flex-1">
             <Image
               src="/avatar.png"
               alt="Phyo Thandar"
               width={350}
               height={350}
-            />{" "}
+              className="h-auto w-full"
+            />
           </div>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function Home() {
       </section>
 
       <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
-        <div className="flex flex-row gap-4 px-3">
+        <div className="flex flex-col gap-8 px-3 md:flex-row md:gap-4">
           <div className="flex-1">
             <h2 className="text-xl font-semibold uppercase  text-primary">
               About Me
